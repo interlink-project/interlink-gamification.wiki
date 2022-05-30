@@ -25,13 +25,197 @@ The project is based on:
 You can set the following configuration parameter in [application.yml](src/main/resources/application.yml)
 
 ## Games and templates configuration
-In order to link a Interlink Process to a Game you have to create a template file which maps the Interlink Process Task to the points. In the following file a configuration example. 
+In order to link a Interlink Process to a Game you have to create a game model and a template file which maps the Interlink Process Task to the points. you have to copy and put both those files in <your_import_folder>. In the following file a configuration example.
 
-[Template](example/template.json)
+As far as the game model the game must be defined using FBK Gamification Engine Language (https://github.com/smartcommunitylab/smartcampus.gamification/wiki/Game-model). The following are the specification of the game default game which assign points to the player whene a task is completed. 
+```json 
+{
+   "interlink": {
+       "game": {
+           "id": null,
+           "name": "game_one",
+           "owner": "interlink",
+           "domain": "",
+           "actions": [
+               "update_player_points"
+           ],
+           "tasks": [],
+           "rules": null,
+           "concepts": [
+               {
+                   "obj": {
+                       "id": "1",
+                       "name": "management",
+                       "score": 0.0,
+                       "periods": {
+                           "weekly": {
+                               "start": 1601071200000,
+                               "end": null,
+                               "period": 604800000,
+                               "identifier": "weekly",
+                               "capacity": 0,
+                               "instances": {}
+                           },
+                           "daily": {
+                               "start": 1601071200000,
+                               "end": null,
+                               "period": 86400000,
+                               "identifier": "daily",
+                               "capacity": 7,
+                               "instances": {}
+                           }
+                       }
+                   },
+                   "type": "eu.trentorise.game.model.PointConcept"
+               },
+               {
+                   "obj": {
+                       "id": "1",
+                       "name": "development",
+                       "score": 0.0,
+                       "periods": {
+                           "weekly": {
+                               "start": 1601071200000,
+                               "end": null,
+                               "period": 604800000,
+                               "identifier": "weekly",
+                               "capacity": 0,
+                               "instances": {}
+                           },
+                           "daily": {
+                               "start": 1601071200000,
+                               "end": null,
+                               "period": 86400000,
+                               "identifier": "daily",
+                               "capacity": 7,
+                               "instances": {}
+                           }
+                       }
+                   },
+                   "type": "eu.trentorise.game.model.PointConcept"
+               },
+               {
+                   "obj": {
+                       "id": "1",
+                       "name": "exploitation",
+                       "score": 0.0,
+                       "periods": {
+                           "weekly": {
+                               "start": 1601071200000,
+                               "end": null,
+                               "period": 604800000,
+                               "identifier": "weekly",
+                               "capacity": 0,
+                               "instances": {}
+                           },
+                           "daily": {
+                               "start": 1601071200000,
+                               "end": null,
+                               "period": 86400000,
+                               "identifier": "daily",
+                               "capacity": 7,
+                               "instances": {}
+                           }
+                       }
+                   },
+                   "type": "eu.trentorise.game.model.PointConcept"
+               }
+           ],
+           "levels": [],
+           "expiration": 0,
+           "terminated": false,
+           "settings": {
+               "statisticsConfig": {
+                   "development": "weekly",
+                   "management": "weekly",
+                   "exploitation": "weekly"
+               },
+               "challengeSettings": {
+                   "disclosure": {
+                       "startDate": 1591178400000,
+                       "frequency": {
+                           "value": 7,
+                           "unit": "DAY"
+                       }
+                   }
+               }
+           }
+       },
+       "rules": [
+           {
+               "gameId": null,
+               "name": "update_development_points",
+               "id": null,
+               "content": "package eu.trentorise.game.model\n\nimport eu.trentorise.game.core.Utility;\n\n//declare any global variables here\nglobal Utility utils;\n\nrule \"update_development_points\"\nwhen\n    InputData( $development : data[\"development\"])\n    $pc : PointConcept(name == \"development\")\nthen\n    utils.log(\"apply \\'update development points\\'\");\n    Double development = $development != null ? (Double) $development : 0;\n\n    \n    $pc.setScore($pc.getScore() + development);\n    update($pc);\nend",
+               "inputStream": {}
+           },
+           {
+               "gameId": null,
+               "name": "update_management_points",
+               "id": null,
+               "content": "package eu.trentorise.game.model\n\nimport eu.trentorise.game.core.Utility;\n\n//declare any global variables here\nglobal Utility utils;\n\nrule \"update_management_points\"\nwhen\n    InputData( $management : data[\"management\"])\n    $pc : PointConcept(name == \"management\")\nthen\n    utils.log(\"apply \\'update management points\\'\");\n    Double management = $management != null ? (Double) $management : 0;\n\n    \n    $pc.setScore($pc.getScore() + management);\n    update($pc);\nend",
+               "inputStream": {}
+           },
+           {
+               "gameId": null,
+               "name": "update_exploitation_points",
+               "id": null,
+               "content": "package eu.trentorise.game.model\n\nimport eu.trentorise.game.core.Utility;\n\n//declare any global variables here\nglobal Utility utils;\n\nrule \"update_exploitation_points\"\nwhen\n    InputData( $exploitation : data[\"exploitation\"])\n    $pc : PointConcept(name == \"exploitation\")\nthen\n    utils.log(\"apply \\'update exploitation points\\'\");\n    Double exploitation = $exploitation != null ? (Double) $exploitation : 0;\n\n    \n    $pc.setScore($pc.getScore() + exploitation);\n    update($pc);\nend",
+               "inputStream": {}
+           }
+       ],
+       "challengeModels": []
+   }
+}
+```
 
-The environment supports different games. The game must be defined using FBK Gamification Engine Language. The following are the specification of the game default game.
 
-[Game](example/game_1.json)
+
+As far as the template you can define different templete of a process. In the following example you can see the template specification language. The template specification language is straitforwad, you have to specift the name of the tempplate (the game’s name), the list of the tags the game apply (here you can a list of process name which the game applies), a file name which contains the game model and the structure of the interlink process.  
+```json 
+{
+   "interlink": {
+       "template": {
+           "_id": "null",
+           "name": "game_one",
+           "filename": "game_1.json",
+           "tagList": [
+               "process1",
+               "process3"
+           ],
+           "taskList": [
+               {
+                   "id": "one",
+                   "management": 100,
+                   "development": 30,
+                   "exploitation": 100,
+                   "completed": false,
+                   "playerList": [],
+                   "subtaskList": []
+               },
+               {
+                   "id": "two",
+                   "management": 40,
+                   "development": 100,
+                   "exploitation": 40,
+                   "completed": false,
+                   "playerList": [],
+                   "subtaskList": []
+               },
+               {
+                   "id": "three",
+                   "management": 40,
+                   "development": 100,
+                   "exploitation": 40,
+                   "completed": false,
+                   "playerList": [],
+                   "subtaskList": []
+               }
+           ]
+       }
+   }
+}
+```
 
 You have to copy and put both those files in <your_import_folder>
 
