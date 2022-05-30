@@ -62,8 +62,9 @@ Than you shoud get and process tyte and see which games can be used with it. You
 
 One you have the list of the game you have to instantiate one of it. You can do so via the following call: 
 
-`curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "{`
+`curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d `
 ```json 
+{ 
    "interlink": {
        "template": {
            "_id": "null",
@@ -103,8 +104,9 @@ One you have the list of the game you have to instantiate one of it. You can do 
                }
            ]
        }
-   }```
-`}"`
+   }
+}
+```
 
 At any moment you can get the game definition and status via the following call: 
 
