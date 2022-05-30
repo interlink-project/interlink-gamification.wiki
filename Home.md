@@ -52,40 +52,6 @@ Here you can reach the Interlink Gamification [swagger](http://localhost:8080/sw
 
 # Use example
 
-- refresh the template 
-`curl -X GET "http://localhost:8080/interlink/gametemplate/refresh" -H "accept: */*"`
-
-- get the template associate to a process type filtering it via tags
-`curl -X GET "http://localhost:8080/interlink/gametemplate/process1/list" -H "accept: */*"`
-
-- instantiate the game based on the template filtered
-`curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"6284bc923b18c875d7d808a3\",\"name\":\"game_one\",\"processId\":null,\"tagList\":[\"process1\",\"process3\"],\"taskList\":[{\"id\":\"one\",\"management\":100,\"development\":30,\"exploitation\":100,\"completed\":false,\"subtaskList\":[],\"players\":[]},{\"id\":\"two\",\"management\":40,\"development\":100,\"exploitation\":40,\"completed\":false,\"subtaskList\":[],\"players\":[]},{\"id\":\"three\",\"management\":40,\"development\":100,\"exploitation\":40,\"completed\":false,\"subtaskList\":[],\"players\":[]}],\"active\":true,\"filename\":\"game_1.json\",\"description\":null}"`
-
-- get the game definition by process id
-`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7" -H "accept: */*"`
-
-- claim a task for player_one
-`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"player_one\",\"name\":\"player_one\"}"`
-
-- claim a task for player two
-`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"player_two\",\"name\":\"player_two\"}"`
-
-- get task status
-`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one" -H "accept: */*"`
-
-- update the task status assigning points to the players modifing the task payload
-`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task" -H "accept: */*" -H "Content-Type: application/json" -d "{\"id\":\"one\",\"management\":100,\"development\":30,\"exploitation\":100,\"completed\":false,\"subtaskList\":[],\"players\":[{\"id\":null,\"name\":\"player_one\",\"management\":100,\"development\":0,\"exploitation\":0},{\"id\":null,\"name\":\"player_two\",\"management\":0,\"development\":30,\"exploitation\":100}]}"`
-
-- complete the task and assign points to the players
-`curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7`
-
-- get game players
-`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player" -H "accept: */*"`
-
-- get player status
-`curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player/player_one" -H "accept: */*"`
-
-
 The first think you have to do is to update the template list in the gamification engine. You can do so via the following call:
 
 `curl -X GET "http://localhost:8080/interlink/gametemplate/refresh" `
@@ -96,7 +62,8 @@ Than you shoud get and process tyte and see which games can be used with it. You
 
 One you have the list of the game you have to instantiate one of it. You can do so via the following call: 
 
-`curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "{
+```json 
+curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "{
    "interlink": {
        "template": {
            "_id": "null",
@@ -137,7 +104,8 @@ One you have the list of the game you have to instantiate one of it. You can do 
            ]
        }
    }
-}"`
+}"
+```
 
 At any moment you can get the game definition and status via the following call: 
 
