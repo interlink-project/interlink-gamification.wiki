@@ -62,8 +62,8 @@ Than you shoud get and process tyte and see which games can be used with it. You
 
 One you have the list of the game you have to instantiate one of it. You can do so via the following call: 
 
+`curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "{`
 ```json 
-curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "{
    "interlink": {
        "template": {
            "_id": "null",
@@ -103,9 +103,8 @@ curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "
                }
            ]
        }
-   }
-}"
-```
+   }```
+`}"`
 
 At any moment you can get the game definition and status via the following call: 
 
@@ -113,10 +112,13 @@ At any moment you can get the game definition and status via the following call:
 
 As we said above there is a mapping from the process task and the game task defined in the game structure. When you want to assign a user (player in the game) to a specific task you will need to claim this task for the user. You can do so via the following call: 
 
-`"http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -d "{
+`"http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -d "`
+```json 
+{
 "id":"player_one",
 "name":"player_one"
-}"`
+}
+```
 
 In order to distribute the points to the user bind to a specific task you have to complete the task. Before doing so you have to update the task in order to assign the points to the users/players bounded with the task. This is an operation which requires to read the current task status and than to update the task status witch the correct point distribution. Eventualy, you can complete the task and assigne the points to the users/players. You can do so via the following calls: 
 
@@ -124,7 +126,8 @@ In order to distribute the points to the user bind to a specific task you have t
 
 It will returns something like: 
 
-`{
+```json 
+{
        "id": "one",
        "management": 100,
        "development": 30,
@@ -147,12 +150,14 @@ It will returns something like:
                "exploitation": 0
            }
        ]
-}`
+}
+```
  
 Modify the points associated to the users/players and than call: 
  
-`"http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task" -d 
-"{
+`"http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task" -d `
+```json 
+{
        "id": "one",
        "management": 100,
        "development": 30,
@@ -176,7 +181,7 @@ Modify the points associated to the users/players and than call:
            }
        ]
 }
-"`
+```
 
 In order to assign the points to the users/players you have to complete the task. You can do so via the following call: 
 
