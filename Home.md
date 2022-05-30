@@ -86,5 +86,142 @@ Here you can reach the Interlink Gamification [swagger](http://localhost:8080/sw
 `curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player/player_one" -H "accept: */*"`
 
 
+The first think you have to do is to update the template list in the gamification engine. You can do so via the following call:
+
+curl -X GET "http://localhost:8080/interlink/gametemplate/refresh" 
+
+Than you shoud get and process tyte and see which games can be used with it. You can do so via the following call: 
+
+curl -X GET "http://localhost:8080/interlink/gametemplate/process1/list" 
+
+One you have the list of the game you have to instantiate one of it. You can do so via the following call: 
+
+curl -X POST "http://localhost:8080/interlink/game/processId/my_process_id" -d "{
+   "interlink": {
+       "template": {
+           "_id": "null",
+           "name": "game_one",
+           "filename": "game_1.json",
+           "tagList": [
+               "process1",
+               "process3"
+           ],
+           "taskList": [
+               {
+                   "id": "one",
+                   "management": 100,
+                   "development": 30,
+                   "exploitation": 100,
+                   "completed": false,
+                   "playerList": [],
+                   "subtaskList": []
+               },
+               {
+                   "id": "two",
+                   "management": 40,
+                   "development": 100,
+                   "exploitation": 40,
+                   "completed": false,
+                   "playerList": [],
+                   "subtaskList": []
+               },
+               {
+                   "id": "three",
+                   "management": 40,
+                   "development": 100,
+                   "exploitation": 40,
+                   "completed": false,
+                   "playerList": [],
+                   "subtaskList": []
+               }
+           ]
+       }
+   }
+}"
+
+At any moment you can get the game definition and status via the following call: 
+
+curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7" 
+
+As we said above there is a mapping from the process task and the game task defined in the game structure. When you want to assign a user (player in the game) to a specific task you will need to claim this task for the user. You can do so via the following call: 
+
+"http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one/claim" -d "{
+"id":"player_one",
+"name":"player_one"
+}"
+
+In order to distribute the points to the user bind to a specific task you have to complete the task. Before doing so you have to update the task in order to assign the points to the users/players bounded with the task. This is an operation which requires to read the current task status and than to update the task status witch the correct point distribution. Eventualy, you can complete the task and assigne the points to the users/players. You can do so via the following calls: 
+
+curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task/one" 
+
+It will returns something like: 
+
+{
+       "id": "one",
+       "management": 100,
+       "development": 30,
+       "exploitation": 100,
+       "completed": false,
+       "subtaskList": [],
+       "players": [
+           {
+               "id": null,
+               "name": "player_one",
+               "management": 0,
+               "development": 0,
+               "exploitation": 0
+           },
+           {
+               "id": null,
+               "name": "player_two",
+               "management": 0,
+               "development": 0,
+               "exploitation": 0
+           }
+       ]
+}
+ 
+Modify the points associated to the users/players and than call: 
+ 
+"http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/task" -d 
+"{
+       "id": "one",
+       "management": 100,
+       "development": 30,
+       "exploitation": 100,
+       "completed": false,
+       "subtaskList": [],
+       "players": [
+           {
+               "id": null,
+               "name": "player_one",
+               "management": 100,
+               "development": 0,
+               "exploitation": 0
+           },
+           {
+               "id": null,
+               "name": "player_two",
+               "management": 0,
+               "development": 30,
+               "exploitation": 100
+           }
+       ]
+}
+"
+
+In order to assign the points to the users/players you have to complete the task. You can do so via the following call: 
+
+curl -X PUT "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7"
+
+In any moment you can get the users/players which actively partecipated to the process and game. you can do so via the following call: 
+
+curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player" 
+
+And eventually you can get the status of a specific user/player. You can do so via the following call: 
+
+curl -X GET "http://localhost:8080/interlink/game/6284bcea3b18c875d7d808a7/player/player_one"
+
+
 
 
